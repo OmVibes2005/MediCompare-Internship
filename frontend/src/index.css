@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+/* Smooth transitions for interactive elements */
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 0.25s ease-in-out;
+}
+
+/* Button hover effects */
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Link hover effects */
+a:hover {
+  transition: color 0.25s ease;
+}
+
+/* Icon hover animations */
+svg {
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+button:hover svg,
+a:hover svg {
+  transform: scale(1.12);
+}
+
+/* Card hover effects */
+.interactive-card {
+  transition: all 0.3s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.12);
+}
+
+/* Image hover */
+img {
+  transition: transform 0.4s ease;
+}
+
+.image-hover:hover img {
+  transform: scale(1.05);
+}
+
+/* Navigation active effect */
+.nav-link {
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Floating animation */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.gentle-float {
+  animation: gentle-float 3s ease-in-out infinite;
+}
+
+/* Focus effect */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =================================
+   MEDICOMPARE ICON INTERACTIONS
+================================= */
+
+/* Smooth icon animations */
+svg {
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Icons inside buttons */
+button:hover svg {
+  transform: scale(1.18);
+  color: #2563eb;
+}
+
+/* Icons inside navigation links */
+a:hover svg {
+  transform: scale(1.15);
+  color: #2563eb;
+}
+
+/* Icon rotation */
+.icon-rotate:hover svg {
+  transform: rotate(15deg) scale(1.15);
+}
+
+/* Icon bounce */
+.icon-bounce:hover svg {
+  animation: icon-bounce 0.5s ease;
+}
+
+@keyframes icon-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-6px);
+  }
+  60% {
+    transform: translateY(2px);
+  }
+}
+
+/* Icon glow */
+.icon-glow:hover svg {
+  filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.5));
+  transform: scale(1.2);
+}
+
+/* Icon background interaction */
+.icon-box {
+  transition: all 0.3s ease;
+}
+
+.icon-box:hover {
+  background-color: #2563eb;
+  color: white;
+  transform: translateY(-4px) rotate(-4deg);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.icon-box:hover svg {
+  color: white;
+  transform: scale(1.15);
+}
+
+/* Keep touch and accessibility behaviour comfortable */
+@media (prefers-reduced-motion: reduce) {
+  svg,
+  .icon-box {
+    transition: none;
+    animation: none;
+  }
+}
